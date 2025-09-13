@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Reactive Reader",
+  "version": "1.0",
+  "description": "A browser extension to enhance readability for users with dyslexia.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Make this page readable!"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
