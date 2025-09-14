@@ -16,24 +16,48 @@ function enableReactiveReader() {
 
     // Define the CSS rules that will make the page more readable
     // This is where the magic happens!
-    const css = `
-        /* Change the font for most text elements */
-        body, p, div, li, article, span {
-            font-family: "Comic Sans MS", "OpenDyslexic", "Arial", sans-serif !important;
-            line-height: 1.8 !important; /* More space between lines */
-            letter-spacing: 0.07em !important; /* More space between letters */
-            word-spacing: 0.2em !important;  /* More space between words */
-            color: #333 !important; /* A softer, less harsh black than pure #000 */
+        const css = `
+        /* Target almost all text elements more aggressively */
+        body, p, h1, h2, h3, h4, h5, h6, div, span, a, li, td, article, section, input, textarea {
+            font-family: "Comic Sans MS", "OpenDyslexic", Arial, sans-serif !important;
+            line-height: 1.7 !important;
+            letter-spacing: 0.05em !important;
+            word-spacing: 0.1em !important;
+            color: #333333 !important; /* Softer dark gray */
         }
 
-        /* Add a subtle background color to reduce glare */
-        body {
-            background-color: rgba(255, 228, 225, 0.4) !important; /* Light peach overlay */
+        /* Specifically target code and pre-formatted text to LEAVE IT ALONE */
+        code, pre, tt {
+            font-family: monospace !important;
+            line-height: 1.2 !important;
+            letter-spacing: 0 !important;
+            word-spacing: 0 !important;
+            all: unset !important; /* This resets any of our other rules for these elements */
         }
 
-        /* Make text containers a bit narrower for easier reading */
-        p, li, div {
-            max-width: 70ch !important; /* A good measure for line length */
+        /* Apply a background overlay. Using a ::before pseudo-element is more reliable. */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: rgba(255, 248, 225, 0.3) !important; /* Light yellow tint - often better than peach for readability */
+            pointer-events: none; /* Lets you click through the overlay! CRITICAL! */
+            z-index: 9999; /* Make sure it's on top */
+        }
+
+        /* Improve readability of text blocks */
+        p, li, article, div {
+            max-width: 70ch !important;
+        }
+
+        /* Fix potential issues with input fields */
+        input, textarea {
+            background-color: #f8f8f8 !important;
+            border: 1px solid #ccc !important;
+            padding: 5px !important;
         }
     `;
 
