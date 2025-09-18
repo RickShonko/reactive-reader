@@ -2,11 +2,24 @@
 <html>
   <head>
     <link rel="stylesheet" type="text/css" href="popup.css">
+    <link rel="icon" href="images/icon-16.png">
   </head>
   <body>
     <div class="container">
       <h1>Reactive Reader</h1>
       <p id="statusText">Current status: <span id="status">Off</span></p>
+
+    <label for="fontSelector">Font:</label>
+    <select id="fontSelector">
+        <option value="'Comic Sans MS', cursive, sans-serif">Comic Sans</option>
+        <option value="'OpenDyslexic', Arial, sans-serif">OpenDyslexic</option>
+        <option value="'Arial', sans-serif">Arial</option>
+        <option value="'Verdana', sans-serif">Verdana</option>
+        <option value="'Georgia', serif">Georgia</option>
+        <option value="'Courier New', monospace">Courier New</option>
+    </select>
+    
+    <div class="button-group">
       
       <div class="button-group">
         <button id="enableBtn" class="btn btn-primary">Enable</button>

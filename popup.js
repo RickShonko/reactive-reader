@@ -1,11 +1,12 @@
-// popup.js - The brain that controls the UI and state
+// popup.js 
 
 const enableButton = document.getElementById('enableBtn');
 const disableButton = document.getElementById('disableBtn');
 const statusDisplay = document.getElementById('status');
 const statusText = document.getElementById('statusText');
+const fontSelector = document.getElementById('fontSelector');
 
-// A simple key for storage. We'll use the current tab's ID to store its state.
+// A simple key for storage.use the current tab's ID to store its state.
 let currentTabId = null;
 
 // Function to update the popup's UI based on the current state (isEnabled)
@@ -14,12 +15,12 @@ function updatePopupUI(isEnabled) {
     enableButton.disabled = true;
     disableButton.disabled = false;
     statusDisplay.textContent = 'On';
-    statusDisplay.style.color = '#4CAF50'; // Green for 'On'
+    statusDisplay.style.color = '#4CAF50'; //on
   } else {
     enableButton.disabled = false;
     disableButton.disabled = true;
     statusDisplay.textContent = 'Off';
-    statusDisplay.style.color = '#e74c3c'; // Red for 'Off'
+    statusDisplay.style.color = '#e74c3c'; //  'Off'
   }
 }
 
@@ -31,6 +32,10 @@ chrome.tabs.query({ active: true, currentWindow: true }, async (tabs) => {
     // 2. Try to get the state for THIS specific tab from storage
     const data = await chrome.storage.session.get([currentTabId.toString()]);
     const isCurrentlyEnabled = data[currentTabId] === true;
+
+    const savedSettings = await chrome.storage.sync.get(['chosenFont']);
+    const chosenFont = savedSettings.chosenFont || "'Comic Sans MS', cursive, sans-serif";
+    fontSelector.value = chosenFont;
 
     // 3. Update the UI with the retrieved state
     updatePopupUI(isCurrentlyEnabled);
@@ -60,4 +65,12 @@ disableButton.addEventListener('click', async () => {
   await chrome.storage.session.set({ [currentTabId]: false });
   // Update the UI to reflect the new state
   updatePopupUI(false);
+});
+
+// Listen for font selection changes
+fontSelector.addEventListener('change', async () => {
+  // Save the chosen font to sync storage
+  await chrome.storage.sync.set({ chosenFont: fontSelector.value });
+  // If the extension is already enabled on this tab, apply the new font immediately
+  chrome.tabs.sendMessage(currentTabId, { action: "changeFont", font: fontSelector.value });
 });
